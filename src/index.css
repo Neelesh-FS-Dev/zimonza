@@ -2,7 +2,8 @@
  * Zimonza — Design System (Tailwind v4, CSS-first theme)
  * Fonts are close-match royalty-free Google Fonts (no proprietary assets).
  * ------------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+/* Only the 3 weights actually used per family are requested (audited): removes 5 unused font files. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -169,4 +170,24 @@
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
+}
+
+/* ----------------------------------------------------------------------------
+ * Safe-area (iPhone notch / Dynamic Island / home indicator + Android cutouts).
+ * Used by fixed/overlay surfaces: drawers, toasts, sticky bars. Falls back to 0
+ * on devices without insets, so it is harmless on desktop.
+ * ------------------------------------------------------------------------- */
+@utility pb-safe {
+  padding-bottom: calc(var(--tw-pb-safe, 0px) + env(safe-area-inset-bottom));
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility px-safe {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+/* Adds the home-indicator inset to an existing bottom offset (toasts, dots). */
+@utility bottom-safe {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Product } from '@/types'
 import { products } from '@/data/catalog'
 
@@ -8,20 +8,27 @@ function read(): string[] {
   try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as string[] } catch { return [] }
 }
 
+// O(1) handle → product lookup, built once for the whole catalog.
+const byHandle = new Map(products.map((p) => [p.handle, p]))
+
 /** Records the current product handle and returns the previously-viewed list. */
 export function useRecentlyViewed(currentHandle?: string): Product[] {
   const [handles, setHandles] = useState<string[]>(read)
 
   useEffect(() => {
     if (!currentHandle) return
-    const prev = read().filter((h) => h !== currentHandle)
-    const next = [currentHandle, ...prev].slice(0, 12)
+    const next = [currentHandle, ...read().filter((h) => h !== currentHandle)].slice(0, 12)
     localStorage.setItem(KEY, JSON.stringify(next))
-    setHandles(read().filter((h) => h !== currentHandle))
+    setHandles(next) // reuse the computed list — no second localStorage read
   }, [currentHandle])
 
-  return handles
-    .filter((h) => h !== currentHandle)
-    .map((h) => products.find((p) => p.handle === h))
-    .filter((p): p is Product => Boolean(p))
+  // Memoized so unrelated Product-page re-renders (color/qty) don't re-resolve the list.
+  return useMemo(
+    () =>
+      handles
+        .filter((h) => h !== currentHandle)
+        .map((h) => byHandle.get(h))
+        .filter((p): p is Product => Boolean(p)),
+    [handles, currentHandle],
+  )
 }

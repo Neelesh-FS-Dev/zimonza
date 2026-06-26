@@ -110,7 +110,7 @@ export function FilterSidebar({ source, filters, setFilters, priceCap }: FilterS
               key={s}
               onClick={() => setFilters({ ...filters, sizes: toggle(filters.sizes, s) })}
               className={cn(
-                'rounded-sm border px-3 py-1.5 text-xs transition-colors',
+                'rounded-sm border px-3 py-2 text-xs transition-colors',
                 filters.sizes.includes(s) ? 'border-wine-700 bg-wine-700 text-cream-50' : 'border-cream-300 text-wine-800 hover:border-wine-400',
               )}
             >

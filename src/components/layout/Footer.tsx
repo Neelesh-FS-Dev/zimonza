@@ -49,7 +49,7 @@ function Newsletter() {
     >
       <h4 className="font-display text-xl text-cream-50">Join the Zimonza family</h4>
       <p className="text-sm text-cream-200/70">Get 10% off your first order, plus early access to sales.</p>
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <Input
           type="email"
           required
@@ -58,7 +58,7 @@ function Newsletter() {
           placeholder="Your email address"
           className="border-wine-700 bg-wine-900 text-cream-50 placeholder:text-cream-200/40"
         />
-        <Button type="submit" variant="gold" aria-label="Subscribe">
+        <Button type="submit" variant="gold" aria-label="Subscribe" className="shrink-0">
           <Mail size={16} /> Join
         </Button>
       </div>
@@ -70,8 +70,8 @@ export function Footer() {
   const socials = [Camera, Send, MessageCircle, Globe]
   return (
     <footer className="mt-20 bg-wine-950 text-cream-100">
-      <div className="container-page grid grid-cols-2 gap-10 py-14 md:grid-cols-4 lg:grid-cols-6">
-        <div className="col-span-2">
+      <div className="container-page grid grid-cols-1 gap-10 py-14 md:grid-cols-4 md:gap-8 lg:grid-cols-6 lg:gap-10">
+        <div className="md:col-span-2">
           <span className="font-display text-2xl font-semibold tracking-[0.28em] text-cream-50">ZIMONZA</span>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream-200/70">
             Where Indian heritage meets modern elegance. Premium ethnic wear, crafted with intricate
@@ -83,28 +83,32 @@ export function Footer() {
                 key={i}
                 href="#"
                 aria-label="Social link"
-                className="grid h-9 w-9 place-items-center rounded-full bg-wine-800 text-cream-100 transition-colors hover:bg-gold-500 hover:text-wine-950"
+                className="grid h-10 w-10 place-items-center rounded-full bg-wine-800 text-cream-100 transition-colors hover:bg-gold-500 hover:text-wine-950"
               >
                 <Icon size={16} />
               </a>
             ))}
           </div>
         </div>
-        {columns.map((col) => (
-          <div key={col.heading}>
-            <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">{col.heading}</h4>
-            <ul className="flex flex-col gap-2">
-              {col.links.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="text-sm text-cream-200/70 transition-colors hover:text-cream-50">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div className="col-span-2 lg:col-span-1">
+        {/* Link columns: a neat 3-up row on mobile; on md+ `contents` dissolves the
+            wrapper so each column becomes a direct cell of the parent grid. */}
+        <div className="grid grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-8 md:contents">
+          {columns.map((col) => (
+            <div key={col.heading}>
+              <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">{col.heading}</h4>
+              <ul className="flex flex-col gap-2">
+                {col.links.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className="text-sm text-cream-200/70 transition-colors hover:text-cream-50">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="md:col-span-2 lg:col-span-1">
           <Newsletter />
         </div>
       </div>

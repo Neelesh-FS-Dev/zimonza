@@ -32,7 +32,7 @@ export function Sheet({ open, onClose, side = 'right', title, children, classNam
     side === 'left'
       ? 'left-0 top-0 h-full w-[88%] max-w-sm'
       : side === 'top'
-        ? 'left-0 top-0 w-full max-h-[90vh]'
+        ? 'left-0 top-0 w-full max-h-[90dvh]'
         : 'right-0 top-0 h-full w-[88%] max-w-md'
 
   return createPortal(
@@ -59,11 +59,11 @@ export function Sheet({ open, onClose, side = 'right', title, children, classNam
           >
             <div className="flex items-center justify-between border-b border-cream-300 px-5 py-4">
               <span className="font-display text-lg text-wine-900">{title}</span>
-              <button onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full hover:bg-cream-100">
+              <button onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full hover:bg-cream-100">
                 <X size={18} className="text-wine-800" />
               </button>
             </div>
-            <div className="scroll-thin flex-1 overflow-y-auto">{children}</div>
+            <div className="scroll-thin flex-1 overflow-y-auto pb-safe">{children}</div>
           </motion.div>
         </div>
       )}

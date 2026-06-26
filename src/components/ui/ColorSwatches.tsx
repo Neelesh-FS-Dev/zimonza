@@ -12,7 +12,7 @@ interface ColorSwatchesProps {
 }
 
 /** Circular color swatches (Phase 4/5). Interactive when onChange is provided. */
-export function ColorSwatches({ colors, value, onChange, size = 18, max, className }: ColorSwatchesProps) {
+export function ColorSwatches({ colors, value, onChange, size = 20, max, className }: ColorSwatchesProps) {
   const shown = max ? colors.slice(0, max) : colors
   const overflow = max ? colors.length - max : 0
   const interactive = Boolean(onChange)

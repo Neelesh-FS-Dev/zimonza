@@ -17,7 +17,7 @@ export function QuantityStepper({ value, onChange, min = 1, max = 10, className 
         aria-label="Decrease quantity"
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
-        className="grid h-10 w-10 place-items-center text-wine-800 disabled:opacity-30 hover:bg-cream-100"
+        className="grid h-11 w-11 place-items-center text-wine-800 disabled:opacity-30 hover:bg-cream-100"
       >
         <Minus size={15} />
       </button>
@@ -29,7 +29,7 @@ export function QuantityStepper({ value, onChange, min = 1, max = 10, className 
         aria-label="Increase quantity"
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="grid h-10 w-10 place-items-center text-wine-800 disabled:opacity-30 hover:bg-cream-100"
+        className="grid h-11 w-11 place-items-center text-wine-800 disabled:opacity-30 hover:bg-cream-100"
       >
         <Plus size={15} />
       </button>

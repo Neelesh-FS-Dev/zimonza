@@ -3,11 +3,11 @@
 A production-grade **React 19 + Vite + TypeScript + Tailwind v4** recreation of the Zimonza
 ethnic-wear storefront, built for educational/architecture purposes.
 
-> **No proprietary assets are used.** Imagery is sourced from **Wikimedia Commons** (free-licensed
-> Indian ethnic-wear photography), selected deterministically by seed, with a brand gradient as the
-> load/error fallback. The logo is a plain text wordmark, fonts are royalty-free Google Fonts, and
-> all product data is synthetic. Layout, spacing, hierarchy, interactions and UX are preserved;
-> brand assets are not. Not affiliated with Zimonza.
+> **No proprietary brand assets are used.** Imagery is bundled from local `src/assets` (loaded via
+> `import.meta.glob`, categorised by filename, selected deterministically by seed) with a brand
+> gradient as the load/error fallback. The logo is a plain text wordmark, fonts are royalty-free
+> Google Fonts, and all product data is synthetic. Layout, spacing, hierarchy, interactions and UX
+> are preserved. Not affiliated with Zimonza.
 
 ## Tech stack
 

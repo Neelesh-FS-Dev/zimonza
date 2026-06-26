@@ -249,7 +249,7 @@ export default function Product() {
           <motion.div
             initial={{ y: 80 }} animate={{ y: 0 }} exit={{ y: 80 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-cream-300 bg-cream-50/95 backdrop-blur"
+            className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-cream-300 bg-cream-50/95 backdrop-blur"
           >
             <div className="container-page flex items-center justify-between gap-4 py-3">
               <div className="flex min-w-0 items-center gap-3">

@@ -3,13 +3,12 @@ import { Link } from 'react-router-dom'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { cn, seededRandom } from '@/lib/utils'
-import { ethnicImage } from '@/lib/images'
-import { buttonVariants } from '@/components/ui/Button'
+import { bannerImage } from '@/lib/images'
 
 const slides = [
-  { eyebrow: 'Mid-Season Sale', title: 'The Bridal Lehenga Edit', sub: 'Up to 70% off handcrafted wedding wear.', cta: 'Shop Lehengas', to: '/collections/lehenga-choli', category: 'lehenga-choli', seed: 1 },
-  { eyebrow: 'Zimonza Exclusive', title: 'Heritage Silk Sarees', sub: 'Woven elegance for every celebration.', cta: 'Shop Sarees', to: '/collections/saree', category: 'saree', seed: 3 },
-  { eyebrow: 'New Arrival', title: 'The Groom Collection', sub: 'Regal sherwanis with intricate handwork.', cta: 'Shop Sherwani', to: '/collections/sherwani', category: 'sherwani', seed: 2 },
+  { title: 'The Bridal Lehenga Edit', to: '/collections/lehenga-choli', seed: 0 },
+  { title: 'Heritage Silk Sarees', to: '/collections/saree', seed: 1 },
+  { title: 'Designer Ethnic Wear', to: '/collections/new-arrival', seed: 2 },
 ]
 
 export function Hero() {
@@ -25,42 +24,38 @@ export function Hero() {
 
   return (
     <section className="relative" aria-label="Featured collections">
+      <h1 className="sr-only">Zimonza — Premium Indian Ethnic Wear: Sarees, Lehengas & Sherwanis</h1>
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
-          {slides.map((s) => {
+          {slides.map((s, idx) => {
             const a = `hsl(${Math.floor(seededRandom(s.seed) * 50) + 330} 45% 28%)`
             const b = `hsl(${Math.floor(seededRandom(s.seed + 2) * 40) + 30} 55% 40%)`
             return (
               <div key={s.title} className="min-w-0 shrink-0 grow-0 basis-full">
-                <div
-                  className="relative flex min-h-[58vh] items-center overflow-hidden md:min-h-[72vh]"
+                <Link
+                  to={s.to}
+                  aria-label={s.title}
+                  className="relative block min-h-[58dvh] overflow-hidden md:min-h-[72dvh]"
                   style={{ background: `linear-gradient(115deg, ${a}, ${b})` }}
                 >
-                  {/* Photographic backdrop with a wine wash for text legibility */}
                   <img
-                    src={ethnicImage(s.seed, s.category)}
-                    alt=""
-                    aria-hidden
-                    className="absolute inset-0 h-full w-full object-cover object-top opacity-55"
+                    src={bannerImage(s.seed)}
+                    alt={s.title}
+                    /* First slide is the LCP element — load it eagerly, defer the rest. */
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                    /* object-top keeps the model's face/head in frame instead of
+                       center-cropping it away on tall mobile viewports. */
+                    className="absolute inset-0 h-full w-full object-cover object-top"
                   />
-                  <div className="absolute inset-0 bg-linear-to-r from-wine-950/80 via-wine-950/45 to-transparent" />
-                  <div className="container-page relative">
-                    <div className="max-w-xl text-cream-50">
-                      <span className="eyebrow text-gold-300">{s.eyebrow}</span>
-                      <h1 className="mt-3 text-4xl leading-[1.05] text-cream-50 sm:text-5xl md:text-6xl">{s.title}</h1>
-                      <p className="mt-4 max-w-md text-base text-cream-100/85 md:text-lg">{s.sub}</p>
-                      <Link to={s.to} className={cn(buttonVariants({ size: 'lg', variant: 'gold' }), 'mt-7')}>
-                        {s.cta}
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                </Link>
               </div>
             )
           })}
         </div>
       </div>
-      <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
+      <div className="bottom-safe absolute left-1/2 flex -translate-x-1/2 gap-2">
         {slides.map((_, i) => (
           <button
             key={i}

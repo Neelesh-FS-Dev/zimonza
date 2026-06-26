@@ -5,7 +5,7 @@ import { useShop } from '@/store/shop'
 export function Toaster() {
   const { toasts } = useShop()
   return (
-    <div className="pointer-events-none fixed bottom-5 left-1/2 z-[200] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4">
+    <div className="bottom-safe pointer-events-none fixed left-1/2 z-[200] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div

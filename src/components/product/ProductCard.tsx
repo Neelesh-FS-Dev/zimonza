@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Heart, Eye } from 'lucide-react'
 import type { Product } from '@/types'
@@ -22,7 +22,7 @@ interface ProductCardProps {
  * image (3:4) w/ alternate-on-hover + sale/discount badge + wishlist + quick-view,
  * exclusive badge, title, rating, price/MRP/%off, color swatches.
  */
-export function ProductCard({ product, onQuickView, className }: ProductCardProps) {
+function ProductCardImpl({ product, onQuickView, className }: ProductCardProps) {
   const { isWishlisted, toggleWishlist } = useShop()
   const [activeColor, setActiveColor] = useState(product.colors[0]?.name)
   const wished = isWishlisted(product.id)
@@ -63,7 +63,7 @@ export function ProductCard({ product, onQuickView, className }: ProductCardProp
           onClick={() => toggleWishlist(product.id)}
           aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={wished}
-          className="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-cream-50/90 text-wine-800 shadow-sm backdrop-blur transition-colors hover:bg-cream-50"
+          className="absolute right-2.5 top-2.5 grid h-10 w-10 place-items-center rounded-full bg-cream-50/90 text-wine-800 shadow-sm backdrop-blur transition-colors hover:bg-cream-50"
         >
           <Heart size={17} className={cn(wished && 'fill-wine-700 text-wine-700')} />
         </button>
@@ -104,3 +104,11 @@ export function ProductCard({ product, onQuickView, className }: ProductCardProp
     </article>
   )
 }
+
+/**
+ * Memoized: product/className/onQuickView are stable, so cards skip re-render when a
+ * sibling's state changes (e.g. "Load more" on Collection, query change on Search).
+ * Note: cards still re-render on wishlist/cart context changes — see audit report for
+ * the recommended context split that eliminates that cascade.
+ */
+export const ProductCard = memo(ProductCardImpl)
