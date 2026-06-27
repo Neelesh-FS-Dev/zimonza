@@ -16,14 +16,14 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           const hasMenu = Boolean(item.megaMenu)
           const isOpen = expanded === item.handle
           return (
-            <div key={item.handle} className="border-b border-cream-200">
+            <div key={item.handle} className="border-b border-night-700">
               <div className="flex items-center">
                 <Link
                   to={`/collections/${item.handle}`}
                   onClick={onClose}
                   className={cn(
                     'flex-1 px-5 py-3.5 text-sm font-medium uppercase tracking-wide',
-                    item.highlight ? 'text-wine-700' : 'text-wine-900',
+                    item.highlight ? 'text-gold-300' : 'text-cream-100',
                   )}
                 >
                   {item.label}
@@ -33,7 +33,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                     aria-label={`Toggle ${item.label}`}
                     aria-expanded={isOpen}
                     onClick={() => setExpanded(isOpen ? null : item.handle)}
-                    className="grid h-11 w-12 place-items-center text-wine-700"
+                    className="grid h-11 w-12 place-items-center text-gold-300"
                   >
                     <ChevronDown size={18} className={cn('transition-transform', isOpen && 'rotate-180')} />
                   </button>
@@ -46,12 +46,12 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden bg-cream-100"
+                    className="overflow-hidden bg-night-900"
                   >
                     <div className="flex flex-col gap-4 px-5 py-4">
                       {item.megaMenu!.map((group) => (
                         <div key={group.heading}>
-                          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-700">
+                          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-400">
                             {group.heading}
                           </p>
                           <ul className="flex flex-col gap-1.5">
@@ -60,7 +60,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                                 <Link
                                   to={`/collections/${it.handle}`}
                                   onClick={onClose}
-                                  className="text-sm text-wine-800/80"
+                                  className="text-sm text-cream-200/80"
                                 >
                                   {it.label}
                                 </Link>
@@ -77,9 +77,9 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           )
         })}
         <div className="flex flex-col gap-1 px-5 py-5 text-sm">
-          <Link to="/account" onClick={onClose} className="py-1.5 text-wine-800">My Account</Link>
-          <Link to="/wishlist" onClick={onClose} className="py-1.5 text-wine-800">Wishlist</Link>
-          <Link to="/pages/contact" onClick={onClose} className="py-1.5 text-wine-800">Contact Us</Link>
+          <Link to="/account" onClick={onClose} className="py-1.5 text-cream-200">My Account</Link>
+          <Link to="/wishlist" onClick={onClose} className="py-1.5 text-cream-200">Wishlist</Link>
+          <Link to="/pages/contact" onClick={onClose} className="py-1.5 text-cream-200">Contact Us</Link>
         </div>
       </nav>
     </Sheet>

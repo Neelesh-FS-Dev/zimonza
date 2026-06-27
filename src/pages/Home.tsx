@@ -36,7 +36,7 @@ export default function Home() {
 
       <SplitBanner />
 
-      <section className="bg-cream-100 py-14 md:py-20">
+      <section className="bg-night-900 py-14 md:py-20">
         <div className="container-page">
           <SectionHeader eyebrow="Zimonza Exclusive" title="Signature Sarees" viewAllHref="/collections/saree" align="left" />
           <ProductRail products={sarees} onQuickView={openQuickView} />

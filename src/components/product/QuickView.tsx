@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Zap } from 'lucide-react'
 import type { Product } from '@/types'
 import { Modal } from '@/components/ui/Modal'
 import { Placeholder } from '@/components/ui/Placeholder'
@@ -28,17 +29,21 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
         <Placeholder seed={product.imageSeeds[0]} category={product.category} aspect="aspect-[3/4] md:aspect-auto md:h-full" rounded="rounded-none" />
         <div className="flex flex-col gap-4 p-6">
           {product.badges.includes('Zimonza Exclusive') && <Badge variant="exclusive" className="w-fit">Zimonza Exclusive</Badge>}
-          <h2 className="text-2xl text-wine-900">{product.title}</h2>
+          <h2 className="text-2xl text-cream-100">{product.title}</h2>
           <Rating value={product.rating} count={product.reviewCount} />
           <Price price={variant.price} mrp={variant.mrp} size="lg" />
+          <p className="line-clamp-2 text-sm leading-relaxed text-cream-200/70">{product.description}</p>
+          <span className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-cream-200">
+            <Zap size={14} className="text-gold-300" /> {product.dispatch}
+          </span>
 
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-wine-800/70">Color: {color}</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cream-200/70">Color: {color}</p>
             <ColorSwatches colors={product.colors} value={color} onChange={setColor} size={24} />
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-wine-800/70">Size</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cream-200/70">Size</p>
             <div className="flex flex-wrap gap-2">
               {product.sizes.map((s) => (
                 <button
@@ -46,7 +51,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
                   onClick={() => setSize(s)}
                   className={cn(
                     'rounded-sm border px-3 py-2 text-xs font-medium transition-colors',
-                    size === s ? 'border-wine-700 bg-wine-700 text-cream-50' : 'border-cream-300 text-wine-800 hover:border-wine-400',
+                    size === s ? 'border-wine-700 bg-wine-700 text-cream-50' : 'border-night-700 text-cream-200 hover:border-wine-400',
                   )}
                 >
                   {s}
@@ -62,7 +67,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
             </Button>
           </div>
 
-          <Link to={`/products/${product.handle}`} onClick={onClose} className="text-sm text-wine-700 underline-offset-4 hover:underline">
+          <Link to={`/products/${product.handle}`} onClick={onClose} className="text-sm text-gold-300 underline-offset-4 hover:underline">
             View full details →
           </Link>
         </div>

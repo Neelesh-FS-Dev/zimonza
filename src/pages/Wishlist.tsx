@@ -15,11 +15,11 @@ export default function Wishlist() {
   return (
     <div className="container-page py-10">
       <Seo title="Wishlist — Zimonza" />
-      <h1 className="text-3xl text-wine-900 md:text-4xl">My Wishlist</h1>
+      <h1 className="text-3xl text-cream-100 md:text-4xl">My Wishlist</h1>
       {items.length === 0 ? (
         <div className="py-24 text-center">
           <Heart size={48} className="mx-auto text-wine-300" />
-          <p className="mt-4 text-sm text-wine-800/70">Your wishlist is empty. Tap the heart on any product to save it here.</p>
+          <p className="mt-4 text-sm text-cream-200/70">Your wishlist is empty. Tap the heart on any product to save it here.</p>
           <Link to="/collections/lehenga-choli" className="mt-6 inline-block"><Button>Explore Collections</Button></Link>
         </div>
       ) : (

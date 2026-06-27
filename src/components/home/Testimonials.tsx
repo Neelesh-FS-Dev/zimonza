@@ -12,15 +12,15 @@ export function Testimonials() {
       <div className="grid gap-5 md:grid-cols-3">
         {testimonials.map((t, i) => (
           <Reveal key={t.id} delay={i * 0.08}>
-            <figure className="flex h-full flex-col rounded-lg border border-cream-300 bg-cream-50 p-6 shadow-card">
+            <figure className="flex h-full flex-col rounded-lg border border-night-700 bg-night-950 p-6 shadow-card">
               <Quote size={28} className="text-gold-400" />
-              <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-wine-900/85">“{t.quote}”</blockquote>
+              <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-cream-100/85">“{t.quote}”</blockquote>
               <Rating value={t.rating} className="mt-4" />
-              <figcaption className="mt-4 flex items-center gap-3 border-t border-cream-200 pt-4">
+              <figcaption className="mt-4 flex items-center gap-3 border-t border-night-700 pt-4">
                 <Placeholder seed={t.seed} aspect="aspect-square" rounded="rounded-full" label="" className="h-11 w-11" />
                 <div>
-                  <p className="text-sm font-semibold text-wine-900">{t.name}</p>
-                  <p className="text-xs text-wine-800/60">{t.location} · Verified Buyer</p>
+                  <p className="text-sm font-semibold text-cream-100">{t.name}</p>
+                  <p className="text-xs text-cream-200/60">{t.location} · Verified Buyer</p>
                 </div>
               </figcaption>
             </figure>

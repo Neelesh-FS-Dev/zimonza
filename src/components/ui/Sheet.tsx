@@ -55,12 +55,12 @@ export function Sheet({ open, onClose, side = 'right', title, children, classNam
             animate={{ x: 0, y: 0 }}
             exit={offscreen}
             transition={{ type: 'tween', duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className={cn('absolute flex flex-col bg-cream-50 shadow-pop', position, className)}
+            className={cn('absolute flex flex-col bg-night-950 shadow-pop', position, className)}
           >
-            <div className="flex items-center justify-between border-b border-cream-300 px-5 py-4">
-              <span className="font-display text-lg text-wine-900">{title}</span>
-              <button onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full hover:bg-cream-100">
-                <X size={18} className="text-wine-800" />
+            <div className="flex items-center justify-between border-b border-night-700 px-5 py-4">
+              <span className="font-display text-lg text-cream-100">{title}</span>
+              <button onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full hover:bg-night-900">
+                <X size={18} className="text-cream-200" />
               </button>
             </div>
             <div className="scroll-thin flex-1 overflow-y-auto pb-safe">{children}</div>

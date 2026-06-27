@@ -13,18 +13,18 @@ interface AccordionItemProps {
 export function AccordionItem({ title, children, defaultOpen = false, className }: AccordionItemProps) {
   const [open, setOpen] = useState(defaultOpen)
   return (
-    <div className={cn('border-b border-cream-300', className)}>
+    <div className={cn('border-b border-night-700', className)}>
       <h3>
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="flex w-full items-center justify-between py-4 text-left text-sm font-semibold text-wine-900"
+          className="flex w-full items-center justify-between py-4 text-left text-sm font-semibold text-cream-100"
         >
           {title}
           <ChevronDown
             size={18}
-            className={cn('shrink-0 text-wine-600 transition-transform duration-300', open && 'rotate-180')}
+            className={cn('shrink-0 text-cream-300 transition-transform duration-300', open && 'rotate-180')}
           />
         </button>
       </h3>
@@ -37,7 +37,7 @@ export function AccordionItem({ title, children, defaultOpen = false, className 
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="pb-4 text-sm leading-relaxed text-wine-800/80">{children}</div>
+            <div className="pb-4 text-sm leading-relaxed text-cream-200/80">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -7,8 +7,8 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
     <input
       ref={ref}
       className={cn(
-        'h-11 w-full rounded-sm border border-cream-300 bg-white px-3.5 text-sm text-wine-900',
-        'placeholder:text-wine-800/40 focus:border-wine-600 focus:outline-none focus:ring-2 focus:ring-wine-600/25',
+        'h-11 w-full rounded-sm border border-night-700 bg-night-900 px-3.5 text-sm text-cream-100',
+        'placeholder:text-cream-200/40 focus:border-wine-600 focus:outline-none focus:ring-2 focus:ring-wine-600/25',
         className,
       )}
       {...props}
@@ -27,7 +27,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       <select
         ref={ref}
         className={cn(
-          'h-11 w-full appearance-none rounded-sm border border-cream-300 bg-white pl-3.5 pr-10 text-sm text-wine-900 focus:border-wine-600 focus:outline-none focus:ring-2 focus:ring-wine-600/25',
+          'h-11 w-full appearance-none rounded-sm border border-night-700 bg-night-900 pl-3.5 pr-10 text-sm text-cream-100 focus:border-wine-600 focus:outline-none focus:ring-2 focus:ring-wine-600/25',
           className,
         )}
         {...props}
@@ -36,7 +36,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <option key={o.value} value={o.value}>{o.label}</option>
         ))}
       </select>
-      <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-wine-700" />
+      <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gold-300" />
     </div>
   ),
 )

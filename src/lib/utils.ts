@@ -26,3 +26,19 @@ export function seededRandom(seed: number): number {
   const x = Math.sin(seed * 99991) * 10000
   return x - Math.floor(x)
 }
+
+/**
+ * Whether a hex color (`#rgb` or `#rrggbb`) is light enough that overlaid white
+ * content (e.g. a check mark) would be low-contrast. Uses perceived luminance.
+ */
+export function isLightColor(hex: string): boolean {
+  let h = hex.replace('#', '')
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('')
+  if (h.length !== 6) return false
+  const r = parseInt(h.slice(0, 2), 16)
+  const g = parseInt(h.slice(2, 4), 16)
+  const b = parseInt(h.slice(4, 6), 16)
+  // Rec. 601 perceived luminance, 0–255.
+  const luminance = 0.299 * r + 0.587 * g + 0.114 * b
+  return luminance > 150
+}

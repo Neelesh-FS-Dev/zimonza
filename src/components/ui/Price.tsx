@@ -20,14 +20,14 @@ export function Price({ price, mrp, from, size = 'md', className }: PriceProps) 
   const s = sizeMap[size]
   return (
     <div className={cn('flex flex-wrap items-baseline gap-x-2 gap-y-0.5', className)}>
-      <span className={cn('font-semibold text-wine-900', s.price)}>
-        {from && <span className="font-normal text-wine-600/70">From </span>}
+      <span className={cn('font-semibold text-cream-100', s.price)}>
+        {from && <span className="font-normal text-cream-300/70">From </span>}
         {formatINR(price)}
       </span>
       {mrp && pct > 0 && (
         <>
-          <span className={cn('text-wine-600/50 line-through', s.mrp)}>{formatINR(mrp)}</span>
-          <span className={cn('font-semibold text-gold-700', s.pct)}>{pct}% Off</span>
+          <span className={cn('text-cream-300/50 line-through', s.mrp)}>{formatINR(mrp)}</span>
+          <span className={cn('font-semibold text-gold-400', s.pct)}>{pct}% Off</span>
         </>
       )}
     </div>

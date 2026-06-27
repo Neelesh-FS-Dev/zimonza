@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Heart, Truck, ShieldCheck, RefreshCw, MapPin } from 'lucide-react'
+import { Heart, Truck, ShieldCheck, RefreshCw, MapPin, Check, Zap, Flame } from 'lucide-react'
 import { getProduct, relatedProducts } from '@/data/catalog'
 import { cn, formatINR } from '@/lib/utils'
 import { ethnicImage } from '@/lib/images'
@@ -33,9 +33,9 @@ function DeliveryChecker() {
     setEta(`Delivers by ${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · Free shipping · COD available`)
   }
   return (
-    <div className="rounded-md border border-cream-300 bg-cream-100 p-4">
-      <p className="flex items-center gap-2 text-sm font-semibold text-wine-900">
-        <MapPin size={16} className="text-wine-700" /> Check delivery & COD
+    <div className="rounded-md border border-night-700 bg-night-900 p-4">
+      <p className="flex items-center gap-2 text-sm font-semibold text-cream-100">
+        <MapPin size={16} className="text-gold-300" /> Check delivery & COD
       </p>
       <div className="mt-3 flex gap-2">
         <Input
@@ -47,7 +47,7 @@ function DeliveryChecker() {
         />
         <Button variant="outline" onClick={check}>Check</Button>
       </div>
-      {eta && <p className="mt-2.5 text-xs text-wine-800/80">{eta}</p>}
+      {eta && <p className="mt-2.5 text-xs text-cream-200/80">{eta}</p>}
     </div>
   )
 }
@@ -76,8 +76,8 @@ export default function Product() {
   if (!product) {
     return (
       <div className="container-page py-32 text-center">
-        <h1 className="text-3xl text-wine-900">Product not found</h1>
-        <Link to="/collections/saree" className="mt-4 inline-block text-wine-700 underline">Browse the collection →</Link>
+        <h1 className="text-3xl text-cream-100">Product not found</h1>
+        <Link to="/collections/saree" className="mt-4 inline-block text-gold-300 underline">Browse the collection →</Link>
       </div>
     )
   }
@@ -125,24 +125,53 @@ export default function Product() {
             {product.badges.includes('Zimonza Exclusive') && <Badge variant="exclusive">Zimonza Exclusive</Badge>}
             {product.badges.includes('Bestseller') && <Badge variant="bestseller">Bestseller</Badge>}
           </div>
-          <h1 className="text-3xl text-wine-900 md:text-4xl">{product.title}</h1>
+          <h1 className="text-3xl text-cream-100 md:text-4xl">{product.title}</h1>
           <a href="#reviews" className="w-fit">
             <Rating value={product.rating} count={product.reviewCount} />
           </a>
           <Price price={variant.price} mrp={variant.mrp} size="lg" />
           <p className="text-xs text-success">Inclusive of all taxes · Additional 5% off on prepaid</p>
 
+          {/* Fulfilment + social proof */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-medium text-cream-200">
+              <Zap size={14} className="text-gold-300" /> {product.dispatch}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-cream-200/70">
+              <Flame size={14} className="text-wine-400" /> {product.soldCount.toLocaleString('en-IN')}+ sold
+            </span>
+          </div>
+
+          {/* Highlights */}
+          <ul className="flex flex-col gap-1.5">
+            {product.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-2 text-sm text-cream-200/85">
+                <Check size={16} className="mt-0.5 shrink-0 text-gold-300" /> {h}
+              </li>
+            ))}
+          </ul>
+
+          {/* Occasions */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wide text-cream-200/60">Perfect for</span>
+            {product.occasions.map((o) => (
+              <span key={o} className="rounded-full border border-night-700 bg-night-900 px-2.5 py-1 text-xs text-cream-200">
+                {o}
+              </span>
+            ))}
+          </div>
+
           {/* Color */}
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-wine-800/70">Color: <span className="text-wine-900">{color}</span></p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cream-200/70">Color: <span className="text-cream-100">{color}</span></p>
             <ColorSwatches colors={product.colors} value={color} onChange={setColor} size={26} />
           </div>
 
           {/* Size */}
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-wide text-wine-800/70">Select Size</p>
-              <Link to="/pages/size-guide" className="text-xs text-wine-700 underline-offset-2 hover:underline">Size guide</Link>
+              <p className="text-xs font-semibold uppercase tracking-wide text-cream-200/70">Select Size</p>
+              <Link to="/pages/size-guide" className="text-xs text-gold-300 underline-offset-2 hover:underline">Size guide</Link>
             </div>
             <div className="flex flex-wrap gap-2">
               {product.sizes.map((s) => (
@@ -151,7 +180,7 @@ export default function Product() {
                   onClick={() => setSize(s)}
                   className={cn(
                     'min-w-12 rounded-sm border px-3 py-2.5 text-xs font-medium transition-colors',
-                    size === s ? 'border-wine-700 bg-wine-700 text-cream-50' : 'border-cream-300 text-wine-800 hover:border-wine-400',
+                    size === s ? 'border-wine-700 bg-wine-700 text-cream-50' : 'border-night-700 text-cream-200 hover:border-wine-400',
                   )}
                 >
                   {s}
@@ -175,7 +204,7 @@ export default function Product() {
                 onClick={() => toggleWishlist(product.id)}
                 className="h-13 w-13 shrink-0"
               >
-                <Heart size={20} className={cn(wished && 'fill-wine-700 text-wine-700')} />
+                <Heart size={20} className={cn(wished && 'fill-wine-700 text-gold-300')} />
               </Button>
             </div>
             <Button variant="gold" size="lg" onClick={handleAdd} disabled={!variant.inStock}>
@@ -186,12 +215,12 @@ export default function Product() {
           <DeliveryChecker />
 
           {/* Trust strip */}
-          <div className="grid grid-cols-3 gap-3 border-y border-cream-300 py-4 text-center">
+          <div className="grid grid-cols-3 gap-3 border-y border-night-700 py-4 text-center">
             {[[Truck, '24-Hr Dispatch'], [RefreshCw, 'Easy Exchange'], [ShieldCheck, 'Secure Checkout']].map(([Icon, label], i) => {
               const I = Icon as typeof Truck
               return (
-                <div key={i} className="flex flex-col items-center gap-1.5 text-xs text-wine-800/70">
-                  <I size={20} className="text-wine-700" />
+                <div key={i} className="flex flex-col items-center gap-1.5 text-xs text-cream-200/70">
+                  <I size={20} className="text-gold-300" />
                   {label as string}
                 </div>
               )
@@ -204,18 +233,11 @@ export default function Product() {
               {product.description}
             </AccordionItem>
             <AccordionItem title="Specifications">
-              <dl className="grid grid-cols-2 gap-y-2">
-                {[
-                  ['Fabric', product.fabric],
-                  ['Work', product.work.join(', ')],
-                  ['Color', product.colors.map((c) => c.name).join(', ')],
-                  ['SKU', variant.sku],
-                  ['Wash Care', 'Dry clean only'],
-                  ['Country of Origin', 'India'],
-                ].map(([k, v]) => (
-                  <div key={k} className="contents">
-                    <dt className="text-wine-800/60">{k}</dt>
-                    <dd className="font-medium text-wine-900">{v}</dd>
+              <dl className="grid grid-cols-1 gap-y-2 sm:grid-cols-2">
+                {product.details.map(({ label, value }) => (
+                  <div key={label} className="contents">
+                    <dt className="text-cream-200/60">{label}</dt>
+                    <dd className="font-medium text-cream-100">{label === 'SKU' ? variant.sku : value}</dd>
                   </div>
                 ))}
               </dl>
@@ -249,7 +271,7 @@ export default function Product() {
           <motion.div
             initial={{ y: 80 }} animate={{ y: 0 }} exit={{ y: 80 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-cream-300 bg-cream-50/95 backdrop-blur"
+            className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-night-700 bg-night-950/95 backdrop-blur"
           >
             <div className="container-page flex items-center justify-between gap-4 py-3">
               <div className="flex min-w-0 items-center gap-3">
@@ -260,8 +282,8 @@ export default function Product() {
                   style={{ background: 'linear-gradient(135deg,#7a1f3d,#b8862b)' }}
                 />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-wine-900">{product.title}</p>
-                  <p className="text-sm font-semibold text-wine-900">{formatINR(variant.price)}</p>
+                  <p className="truncate text-sm font-medium text-cream-100">{product.title}</p>
+                  <p className="text-sm font-semibold text-cream-100">{formatINR(variant.price)}</p>
                 </div>
               </div>
               <Button onClick={handleAdd} className="shrink-0">Add to Bag</Button>

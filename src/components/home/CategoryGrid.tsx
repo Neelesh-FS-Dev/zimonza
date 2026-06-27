@@ -20,7 +20,7 @@ export function CategoryGrid() {
         {categories.map((c, i) => (
           <Reveal key={c.handle} delay={i * 0.05}>
             <Link to={`/collections/${c.handle}`} className="group block transition-transform duration-300 ease-[var(--ease-soft)] hover:-translate-y-1">
-              <div className="overflow-hidden rounded-lg shadow-sm ring-1 ring-cream-300/60 transition-shadow duration-300 group-hover:shadow-card">
+              <div className="overflow-hidden rounded-lg shadow-sm ring-1 ring-night-700/60 transition-shadow duration-300 group-hover:shadow-card">
                 <Placeholder
                   seed={c.seed}
                   category={c.handle}
@@ -29,7 +29,7 @@ export function CategoryGrid() {
                   className="transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-105"
                 />
               </div>
-              <p className="mt-3 text-center text-sm font-medium text-wine-900 group-hover:text-wine-700">
+              <p className="mt-3 text-center text-sm font-medium text-cream-100 group-hover:text-gold-300">
                 {c.label}
               </p>
             </Link>

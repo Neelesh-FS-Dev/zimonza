@@ -34,7 +34,7 @@ export function Gallery({ seeds, title, category }: { seeds: number[]; title: st
             aria-label={`View image ${i + 1}`}
             className={cn(
               'aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-sm ring-1 transition md:w-20',
-              active === i ? 'ring-2 ring-wine-700' : 'ring-cream-300 hover:ring-wine-400',
+              active === i ? 'ring-2 ring-wine-700' : 'ring-night-700 hover:ring-wine-400',
             )}
             style={{ background: gradient(seed) }}
           >

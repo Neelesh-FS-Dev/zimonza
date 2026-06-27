@@ -24,7 +24,7 @@ export function Rating({ value, count, size = 14, className }: RatingProps) {
           )
         })}
       </div>
-      {count != null && <span className="text-xs text-wine-700/70">({count})</span>}
+      {count != null && <span className="text-xs text-gold-300/70">({count})</span>}
     </div>
   )
 }

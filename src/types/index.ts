@@ -30,6 +30,8 @@ export type ProductBadge = 'Zimonza Exclusive' | 'New Arrival' | 'Bestseller' | 
 
 export interface Product {
   id: ID
+  /** Deterministic generator seed — stable source for derived data (reviews, etc.). */
+  seed: number
   handle: string
   title: string
   description: string
@@ -37,6 +39,16 @@ export interface Product {
   category: string
   fabric: string
   work: string[]
+  /** Occasions the piece suits — rendered as quick-glance chips. */
+  occasions: string[]
+  /** 3–5 short selling points shown as a bulleted highlight list. */
+  highlights: string[]
+  /** Rich specification rows for the product detail sheet. */
+  details: { label: string; value: string }[]
+  /** Fulfilment promise, e.g. "Ready to ship · Dispatched in 24 hours". */
+  dispatch: string
+  /** Social-proof count of units sold (rounded). */
+  soldCount: number
   badges: ProductBadge[]
   rating: number
   reviewCount: number
@@ -83,11 +95,17 @@ export interface Testimonial {
 export interface Review {
   id: ID
   author: string
+  /** City the reviewer is from, e.g. "Jaipur, RJ". */
+  location?: string
   rating: number
   date: string
   title: string
   body: string
   verified: boolean
+  /** "Helpful" upvotes — social proof on each review. */
+  helpful: number
+  /** Variant the reviewer bought, e.g. "Size M · Maroon". */
+  purchased?: string
 }
 
 export interface FilterState {

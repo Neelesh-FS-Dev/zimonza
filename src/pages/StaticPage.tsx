@@ -42,10 +42,10 @@ export default function StaticPage({ slug: slugProp }: { slug?: string }) {
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: page.title }]} />
       <div className="mx-auto mt-6 max-w-3xl">
         <span className="eyebrow">Zimonza</span>
-        <h1 className="mt-2 text-3xl text-wine-900 md:text-4xl">{page.title}</h1>
-        <p className="mt-3 text-lg text-wine-800/80">{page.intro}</p>
+        <h1 className="mt-2 text-3xl text-cream-100 md:text-4xl">{page.title}</h1>
+        <p className="mt-3 text-lg text-cream-200/80">{page.intro}</p>
         {page.body && (
-          <div className="mt-6 flex flex-col gap-4 text-sm leading-relaxed text-wine-800/80">
+          <div className="mt-6 flex flex-col gap-4 text-sm leading-relaxed text-cream-200/80">
             {page.body.map((p, i) => <p key={i}>{p}</p>)}
           </div>
         )}

@@ -36,11 +36,18 @@
   --color-gold-800: #784f22;
   --color-gold-900: #66421f;
 
-  /* ---- Cream / ivory neutrals ------------------------------------------ */
+  /* ---- Cream / ivory neutrals (now the "ink" / light text on dark) ----- */
   --color-cream-50: #fdfaf5;
   --color-cream-100: #faf4ea;
   --color-cream-200: #f3e9d8;
   --color-cream-300: #e9dac2;
+
+  /* ---- Midnight: deep aubergine surfaces (dark theme) ------------------- */
+  /* 950 = page, 900 = card/surface, 800 = elevated/hover, 700 = hairline.  */
+  --color-night-950: #160a11;
+  --color-night-900: #1f0e17;
+  --color-night-800: #2b1622;
+  --color-night-700: #3b2230;
 
   /* ---- Semantic --------------------------------------------------------- */
   --color-success: #2e7d54;
@@ -54,9 +61,9 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  /* ---- Shadows / elevation --------------------------------------------- */
-  --shadow-card: 0 1px 2px rgb(42 12 21 / 0.04), 0 8px 24px -12px rgb(42 12 21 / 0.12);
-  --shadow-pop: 0 12px 40px -8px rgb(42 12 21 / 0.18);
+  /* ---- Shadows / elevation (deep on dark; light shadows are invisible) -- */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45), 0 12px 32px -14px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 18px 50px -10px rgb(0 0 0 / 0.7);
 
   /* ---- Layout ----------------------------------------------------------- */
   --container-page: 1440px;
@@ -71,7 +78,7 @@
   }
 
   * {
-    border-color: var(--color-cream-300);
+    border-color: var(--color-night-700);
   }
 
   html {
@@ -80,8 +87,8 @@
   }
 
   body {
-    background-color: var(--color-cream-50);
-    color: var(--color-wine-950);
+    background-color: var(--color-night-950);
+    color: var(--color-cream-100);
     font-family: var(--font-sans);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
@@ -107,13 +114,13 @@
 
   /* Accessible focus ring */
   :focus-visible {
-    outline: 2px solid var(--color-wine-600);
+    outline: 2px solid var(--color-gold-400);
     outline-offset: 2px;
   }
 
   .scroll-thin {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-cream-300) transparent;
+    scrollbar-color: var(--color-night-700) transparent;
   }
 }
 
@@ -138,16 +145,16 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--color-gold-700);
+    color: var(--color-gold-400);
   }
 
   /* Shimmer used by skeletons */
   .shimmer {
     background: linear-gradient(
       100deg,
-      var(--color-cream-200) 30%,
-      var(--color-cream-100) 50%,
-      var(--color-cream-200) 70%
+      var(--color-night-800) 30%,
+      var(--color-night-700) 50%,
+      var(--color-night-800) 70%
     );
     background-size: 200% 100%;
     animation: shimmer 1.4s var(--ease-soft) infinite;

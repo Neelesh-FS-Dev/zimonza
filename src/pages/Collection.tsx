@@ -90,8 +90,8 @@ export default function Collection() {
       <div className="container-page py-6">
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: meta.label }]} />
         <header className="mt-4 max-w-2xl">
-          <h1 className="text-3xl text-wine-900 md:text-4xl">{meta.label}</h1>
-          {meta.description && <p className="mt-2 text-sm text-wine-800/70">{meta.description}</p>}
+          <h1 className="text-3xl text-cream-100 md:text-4xl">{meta.label}</h1>
+          {meta.description && <p className="mt-2 text-sm text-cream-200/70">{meta.description}</p>}
         </header>
       </div>
 
@@ -105,9 +105,9 @@ export default function Collection() {
 
         <section>
           {/* Toolbar */}
-          <div className="flex items-center justify-between gap-3 border-b border-cream-300 pb-4">
-            <p className="text-sm text-wine-800/70">
-              <span className="font-semibold text-wine-900">{filtered.length}</span> results
+          <div className="flex items-center justify-between gap-3 border-b border-night-700 pb-4">
+            <p className="text-sm text-cream-200/70">
+              <span className="font-semibold text-cream-100">{filtered.length}</span> results
             </p>
             <div className="flex items-center gap-2">
               <Button variant="secondary" size="sm" className="lg:hidden" onClick={() => setMobileFilters(true)}>
@@ -129,7 +129,7 @@ export default function Collection() {
                 <button
                   key={c.label}
                   onClick={c.clear}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-cream-200 px-3 py-1 text-xs text-wine-800 hover:bg-cream-300"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-night-800 px-3 py-1 text-xs text-cream-200 hover:bg-night-700"
                 >
                   {c.label} <X size={12} />
                 </button>
@@ -146,14 +146,14 @@ export default function Collection() {
 
           {!loading && filtered.length === 0 && (
             <div className="py-20 text-center">
-              <p className="font-display text-2xl text-wine-900">No products match these filters</p>
-              <button onClick={() => setFilters(EMPTY)} className="mt-3 text-sm text-wine-700 underline">Clear all filters</button>
+              <p className="font-display text-2xl text-cream-100">No products match these filters</p>
+              <button onClick={() => setFilters(EMPTY)} className="mt-3 text-sm text-gold-300 underline">Clear all filters</button>
             </div>
           )}
 
           {!loading && visible < filtered.length && (
             <div className="mt-12 flex flex-col items-center gap-3">
-              <p className="text-xs text-wine-800/60">Showing {shown.length} of {filtered.length}</p>
+              <p className="text-xs text-cream-200/60">Showing {shown.length} of {filtered.length}</p>
               <Button variant="outline" onClick={() => setVisible((v) => v + PAGE_SIZE)}>Load more</Button>
             </div>
           )}

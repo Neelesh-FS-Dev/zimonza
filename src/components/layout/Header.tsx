@@ -19,12 +19,12 @@ function MegaMenu({ item }: { item: NavItem }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute left-0 right-0 top-full z-50 border-t border-cream-300 bg-cream-50 shadow-pop"
+      className="absolute left-0 right-0 top-full z-50 border-t border-night-700 bg-night-950 shadow-pop"
     >
       <div className="container-page grid grid-cols-4 gap-8 py-8">
         {item.megaMenu!.map((group) => (
           <div key={group.heading}>
-            <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
+            <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">
               {group.heading}
             </h4>
             <ul className="flex flex-col gap-2">
@@ -32,7 +32,7 @@ function MegaMenu({ item }: { item: NavItem }) {
                 <li key={it.handle}>
                   <Link
                     to={`/collections/${it.handle}`}
-                    className="text-sm text-wine-800/80 transition-colors hover:text-wine-700"
+                    className="text-sm text-cream-200/80 transition-colors hover:text-gold-300"
                   >
                     {it.label}
                   </Link>
@@ -80,14 +80,14 @@ export function Header() {
     navigate(`/search?q=${encodeURIComponent(query.trim())}`)
   }
 
-  const iconBtn = 'relative grid h-10 w-10 place-items-center rounded-full text-wine-800 hover:bg-cream-100'
+  const iconBtn = 'relative grid h-10 w-10 place-items-center rounded-full text-cream-200 hover:bg-night-900'
 
   return (
     <header className="sticky top-0 z-50">
       <AnnouncementBar />
       <div
         className={cn(
-          'border-b border-cream-300 bg-cream-50/95 backdrop-blur transition-all duration-300',
+          'border-b border-night-700 bg-night-950/95 backdrop-blur transition-all duration-300',
           scrolled ? 'py-2' : 'py-3.5',
         )}
         onMouseLeave={() => setActiveMenu(null)}
@@ -106,7 +106,7 @@ export function Header() {
           >
             <span
               className={cn(
-                'font-display font-semibold tracking-[0.2em] text-wine-800 transition-all sm:tracking-[0.28em]',
+                'font-display font-semibold tracking-[0.2em] text-cream-200 transition-all sm:tracking-[0.28em]',
                 scrolled ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl',
               )}
             >
@@ -150,8 +150,8 @@ export function Header() {
                   to={`/collections/${item.handle}`}
                   className={cn(
                     'flex items-center gap-1 py-1.5 text-[12px] font-medium uppercase tracking-wide transition-colors xl:text-[13px]',
-                    item.highlight ? 'text-wine-700' : 'text-wine-900/80 hover:text-wine-700',
-                    activeMenu === item.handle && 'text-wine-700',
+                    item.highlight ? 'text-gold-300' : 'text-cream-100/80 hover:text-gold-300',
+                    activeMenu === item.handle && 'text-gold-300',
                   )}
                 >
                   {item.label}
@@ -188,7 +188,7 @@ export function Header() {
                 key={t}
                 type="button"
                 onClick={() => { setQuery(t); }}
-                className="rounded-full border border-cream-300 px-3 py-1.5 text-xs text-wine-800 hover:bg-cream-100"
+                className="rounded-full border border-night-700 px-3 py-1.5 text-xs text-cream-200 hover:bg-night-900"
               >
                 {t}
               </button>

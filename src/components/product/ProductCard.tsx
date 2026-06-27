@@ -32,7 +32,7 @@ function ProductCardImpl({ product, onQuickView, className }: ProductCardProps) 
 
   return (
     <article className={cn('group flex flex-col transition-transform duration-300 ease-[var(--ease-soft)] hover:-translate-y-1', className)}>
-      <div className="relative overflow-hidden rounded-lg bg-cream-100 shadow-sm ring-1 ring-cream-300/60 transition-shadow duration-300 group-hover:shadow-card">
+      <div className="relative overflow-hidden rounded-lg bg-night-900 shadow-sm ring-1 ring-night-700/60 transition-shadow duration-300 group-hover:shadow-card">
         <Link to={`/products/${product.handle}`} aria-label={product.title}>
           {/* Primary image */}
           <Placeholder
@@ -63,9 +63,9 @@ function ProductCardImpl({ product, onQuickView, className }: ProductCardProps) 
           onClick={() => toggleWishlist(product.id)}
           aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={wished}
-          className="absolute right-2.5 top-2.5 grid h-10 w-10 place-items-center rounded-full bg-cream-50/90 text-wine-800 shadow-sm backdrop-blur transition-colors hover:bg-cream-50"
+          className="absolute right-2.5 top-2.5 grid h-10 w-10 place-items-center rounded-full bg-night-950/90 text-cream-200 shadow-sm backdrop-blur transition-colors hover:bg-night-950"
         >
-          <Heart size={17} className={cn(wished && 'fill-wine-700 text-wine-700')} />
+          <Heart size={17} className={cn(wished && 'fill-wine-700 text-gold-300')} />
         </button>
 
         {/* Quick view — slides up on hover */}
@@ -85,7 +85,7 @@ function ProductCardImpl({ product, onQuickView, className }: ProductCardProps) 
         {exclusive && <span className="eyebrow text-[10px]">Zimonza Exclusive</span>}
         <Link
           to={`/products/${product.handle}`}
-          className="line-clamp-2 text-sm font-medium leading-snug text-wine-900 hover:text-wine-700"
+          className="line-clamp-2 text-sm font-medium leading-snug text-cream-100 hover:text-gold-300"
         >
           {product.title}
         </Link>

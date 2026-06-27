@@ -40,11 +40,11 @@ export function Modal({ open, onClose, children, label, className }: ModalProps)
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className={cn('relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-lg bg-cream-50 shadow-pop', className)}
+            className={cn('relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-lg bg-night-950 shadow-pop', className)}
           >
             <button
               onClick={onClose} aria-label="Close"
-              className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-cream-50/90 text-wine-800 hover:bg-cream-100"
+              className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-night-950/90 text-cream-200 hover:bg-night-900"
             >
               <X size={18} />
             </button>

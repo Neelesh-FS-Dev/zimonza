@@ -22,13 +22,13 @@ export function SectionHeader({ eyebrow, title, subtitle, align = 'center', view
     >
       <div className={cn('flex flex-col gap-2', align === 'center' && !viewAllHref && 'items-center')}>
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-        <h2 className="text-2xl text-wine-900 sm:text-3xl md:text-4xl">{title}</h2>
-        {subtitle && <p className="max-w-xl text-sm text-wine-800/70">{subtitle}</p>}
+        <h2 className="text-2xl text-cream-100 sm:text-3xl md:text-4xl">{title}</h2>
+        {subtitle && <p className="max-w-xl text-sm text-cream-200/70">{subtitle}</p>}
       </div>
       {viewAllHref && (
         <Link
           to={viewAllHref}
-          className="shrink-0 text-sm font-medium text-wine-700 underline-offset-4 hover:underline"
+          className="shrink-0 text-sm font-medium text-gold-300 underline-offset-4 hover:underline"
         >
           View all →
         </Link>

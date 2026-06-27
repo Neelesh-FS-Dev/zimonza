@@ -7,12 +7,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-wine-700 text-cream-50 hover:bg-wine-800 active:bg-wine-900 shadow-sm',
-        secondary: 'bg-cream-100 text-wine-900 hover:bg-cream-200 border border-cream-300',
-        outline: 'border border-wine-700 text-wine-700 hover:bg-wine-700 hover:text-cream-50',
-        ghost: 'text-wine-800 hover:bg-cream-100',
-        gold: 'bg-gold-500 text-wine-950 hover:bg-gold-600',
-        link: 'text-wine-700 underline-offset-4 hover:underline p-0 h-auto',
+        primary: 'bg-wine-600 text-cream-50 hover:bg-wine-500 active:bg-wine-700 shadow-sm',
+        secondary: 'bg-night-800 text-cream-100 hover:bg-night-700 border border-night-700',
+        outline: 'border border-gold-500/60 text-gold-300 hover:bg-gold-500 hover:text-wine-950',
+        ghost: 'text-cream-200 hover:bg-night-800',
+        gold: 'bg-gold-500 text-wine-950 hover:bg-gold-400',
+        link: 'text-gold-300 underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {
         sm: 'h-9 px-3 text-sm rounded-sm',

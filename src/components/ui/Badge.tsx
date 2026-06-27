@@ -11,7 +11,7 @@ const badgeVariants = cva(
         sale: 'bg-gold-500 text-wine-950',
         new: 'bg-success text-white',
         bestseller: 'bg-wine-950 text-gold-300',
-        soft: 'bg-cream-200 text-wine-800',
+        soft: 'bg-night-800 text-cream-200',
       },
       size: {
         xs: 'text-[10px] px-1.5 py-0.5',

@@ -16,7 +16,7 @@ function toggle<T>(arr: T[], v: T): T[] {
 
 function CheckRow({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 py-1 text-sm text-wine-800/85 hover:text-wine-900">
+    <label className="flex cursor-pointer items-center gap-2.5 py-1 text-sm text-cream-200/85 hover:text-cream-100">
       <input
         type="checkbox"
         checked={checked}
@@ -24,7 +24,7 @@ function CheckRow({ label, count, checked, onChange }: { label: string; count: n
         className="h-4 w-4 rounded-xs accent-wine-700"
       />
       <span className="flex-1">{label}</span>
-      <span className="text-xs text-wine-700/50">{count}</span>
+      <span className="text-xs text-gold-300/50">{count}</span>
     </label>
   )
 }
@@ -42,11 +42,11 @@ export function FilterSidebar({ source, filters, setFilters, priceCap }: FilterS
   return (
     <div className="scroll-thin">
       <div className="flex items-center justify-between pb-3">
-        <h3 className="font-display text-lg text-wine-900">Filters</h3>
+        <h3 className="font-display text-lg text-cream-100">Filters</h3>
         {hasActive && (
           <button
             onClick={() => setFilters({ colors: [], fabrics: [], sizes: [], works: [], priceMax: null })}
-            className="text-xs font-medium text-wine-700 underline-offset-2 hover:underline"
+            className="text-xs font-medium text-gold-300 underline-offset-2 hover:underline"
           >
             Clear all
           </button>
@@ -64,7 +64,7 @@ export function FilterSidebar({ source, filters, setFilters, priceCap }: FilterS
             onChange={(e) => setFilters({ ...filters, priceMax: Number(e.target.value) })}
             className="w-full accent-wine-700"
           />
-          <div className="mt-1 flex justify-between text-xs text-wine-800/70">
+          <div className="mt-1 flex justify-between text-xs text-cream-200/70">
             <span>{formatINR(0)}</span>
             <span>Up to {formatINR(filters.priceMax ?? priceCap)}</span>
           </div>
@@ -74,16 +74,16 @@ export function FilterSidebar({ source, filters, setFilters, priceCap }: FilterS
       <AccordionItem title={`Color${filters.colors.length ? ` (${filters.colors.length})` : ''}`} defaultOpen>
         <div className="flex flex-col gap-1 pt-1">
           {usedColors.map((c) => (
-            <label key={c.name} className="flex cursor-pointer items-center gap-2.5 py-1 text-sm text-wine-800/85">
+            <label key={c.name} className="flex cursor-pointer items-center gap-2.5 py-1 text-sm text-cream-200/85">
               <input
                 type="checkbox"
                 checked={filters.colors.includes(c.name)}
                 onChange={() => setFilters({ ...filters, colors: toggle(filters.colors, c.name) })}
                 className="h-4 w-4 accent-wine-700"
               />
-              <span className="h-4 w-4 rounded-full ring-1 ring-black/10" style={{ backgroundColor: c.hex }} />
+              <span className="h-4 w-4 rounded-full ring-1 ring-white/15" style={{ backgroundColor: c.hex }} />
               <span className="flex-1">{c.name}</span>
-              <span className="text-xs text-wine-700/50">{count((p) => p.colors.some((pc) => pc.name === c.name))}</span>
+              <span className="text-xs text-gold-300/50">{count((p) => p.colors.some((pc) => pc.name === c.name))}</span>
             </label>
           ))}
         </div>
@@ -111,7 +111,7 @@ export function FilterSidebar({ source, filters, setFilters, priceCap }: FilterS
               onClick={() => setFilters({ ...filters, sizes: toggle(filters.sizes, s) })}
               className={cn(
                 'rounded-sm border px-3 py-2 text-xs transition-colors',
-                filters.sizes.includes(s) ? 'border-wine-700 bg-wine-700 text-cream-50' : 'border-cream-300 text-wine-800 hover:border-wine-400',
+                filters.sizes.includes(s) ? 'border-wine-700 bg-wine-700 text-cream-50' : 'border-night-700 text-cream-200 hover:border-wine-400',
               )}
             >
               {s}
